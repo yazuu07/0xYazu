@@ -3,12 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cybersecurity portfolio featuring security research, CTF achievements, certifications, and development projects.">
+    <meta name="theme-color" content="#0d0d0d">
     <title>Nimrod T. Palomar III - Cybersecurity Specialist</title>
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-brand" href="#top">&gt; NTP_III</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects-section">Projects</a><a href="#ctf-section">CTFs</a><a href="#certificates-section">Certificates</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
     <div class="background-grid"></div>
     <div class="scanline"></div>
 
@@ -16,7 +26,7 @@
     <div class="panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
 
     <!-- SLIDE PANEL -->
-    <div class="slide-panel" id="slidePanel">
+    <div class="slide-panel" id="slidePanel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" aria-hidden="true" tabindex="-1">
         <div class="panel-header">
             <span class="panel-header-title" id="panelTitle">All Items</span>
             <button class="panel-close-btn" onclick="closePanel()">✕ Close</button>
@@ -25,21 +35,22 @@
     </div>
 
     <!-- HEADER -->
-    <header>
+    <header id="top">
         <h1 data-text="NIMROD T. PALOMAR III">NIMROD T. PALOMAR III</h1>
         <div class="subtitle">BS CYBERSECURITY<span class="typing-cursor"></span></div>
         <p class="hero-bio">From web development to web exploitation. Years of cybersecurity training through CTFs, Discord collaborations, and hands-on hacking. Breaking systems to build better defenses.</p>
+        <div class="hero-actions"><a class="hero-link" href="#projects-section"><span>Explore Projects</span></a><a class="hero-link" href="#contact"><span>Contact Me</span></a></div>
         <div class="hero-links">
-            <a href="https://www.linkedin.com/in/nimrod-third-palomar-714197346/" target="_blank" class="hero-link"><span>LinkedIn</span></a>
-            <a href="https://discord.com/users/1512657930116399116" target="_blank" class="hero-link"><span>Discord</span></a>
+            <a href="https://www.linkedin.com/in/nimrod-third-palomar-714197346/" target="_blank" rel="noopener noreferrer" class="hero-link"><span>LinkedIn</span></a>
+            <a href="https://discord.com/users/1512657930116399116" target="_blank" rel="noopener noreferrer" class="hero-link"><span>Discord</span></a>
             <a href="https://www.instagram.com/0xyazu/" class="hero-link"><span>Instagram</span></a>
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
 
         <!-- ORIGIN -->
-        <section class="section">
+        <section class="section" id="about">
             <h2>Origin Story</h2>
             <p class="story-text">
                 Back in 2023, I was an IT student at STI Munoz EDSA, developing websites as usual — creating databases, designing interfaces, and building systems. Until I discovered vulnerabilities that could tear those systems down. From that experience, I became more interested in breaking and fixing systems. Since 2025, I've been grinding and studying offensive security and defensive security all through CTFs, Discord server collaborations, and understanding the root causes of how vulnerabilities work.
@@ -47,8 +58,8 @@
         </section>
 
         <!-- CYBERSECURITY ARSENAL -->
-        <section class="section">
-            <h2>Cybersecurity SKILL</h2>
+        <section class="section" id="skills">
+            <h2>Cybersecurity Expertise</h2>
             <div class="skill-grid">
                 
                 <!-- CARD 1: Reconnaissance & Enumeration -->
@@ -151,7 +162,7 @@
                 <div class="skill-card">
                     <h3>Frontend Development</h3>
                     <ul>
-                        <li>PHP (Frontend Category)</li>
+                        <li>HTML, CSS, JavaScript</li>
                         <li>Tailwind CSS</li>
                         <li>ReactJS</li>
                         <li>Typescript</li>
@@ -160,7 +171,7 @@
                 <div class="skill-card">
                     <h3>Backend Development</h3>
                     <ul>
-                        <li>Xampp</li>
+                        <li>PHP &amp; XAMPP</li>
                         <li>Laravel</li>
                         <li>Python (Flask)</li>
                         <li>Supabase</li>
@@ -172,7 +183,9 @@
         <!-- CERTIFICATES -->
         <section class="section" id="certificates-section">
             <h2>Certificates</h2>
-            <div class="preview-grid" id="certPreviewGrid"></div>
+            <p class="section-note">Verification links appear only when an official credential URL has been provided. Competition placements are listed separately below.</p>
+            <label class="sr-only" for="certSearch">Search certificates</label><input id="certSearch" class="search-input" type="search" placeholder="Search certificates or issuers…" autocomplete="off">
+            <div class="preview-grid" id="certPreviewGrid"></div><p class="empty-state" id="certEmpty" hidden>No matching certificates.</p>
             <div class="view-more-row">
                 <button class="view-more-btn" onclick="openPanel('certs')">
                     <span>View All Certificates &rarr;</span>
@@ -183,7 +196,15 @@
         <!-- PROJECTS -->
         <section class="section" id="projects-section">
             <h2>Projects & Events</h2>
-            <div class="preview-grid" id="projPreviewGrid"></div>
+            <div class="filter-toolbar" aria-label="Project categories" id="projectFilters">
+              <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-btn" type="button" data-filter="security" aria-pressed="false">Security</button>
+              <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
+              <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI</button>
+              <button class="filter-btn" type="button" data-filter="events" aria-pressed="false">Events</button>
+            </div>
+            <label class="sr-only" for="projectSearch">Search projects</label><input id="projectSearch" class="search-input" type="search" placeholder="Search projects and descriptions…" autocomplete="off">
+            <div class="preview-grid" id="projPreviewGrid"></div><p class="empty-state" id="projEmpty" hidden>No matching projects.</p>
             <div class="view-more-row">
                 <button class="view-more-btn" onclick="openPanel('projects')">
                     <span>View All Projects &rarr;</span>
@@ -191,12 +212,20 @@
             </div>
         </section>
 
+        <!-- CTF ACHIEVEMENTS -->
+        <section class="section" id="ctf-section">
+          <h2>CTF Achievements</h2>
+          <p class="section-note">Competition placements listed in the original portfolio. Add official scoreboard links for independent verification.</p>
+          <ol class="ctf-timeline" id="ctfTimeline"></ol>
+        </section>
+
         <!-- CONTACT -->
-        <section class="section contact-section">
+        <section class="section contact-section" id="contact">
             <h2>Establish Connection</h2>
+            <div class="resume-block"><a class="resume-link" id="resumeDownload" href="assets/resume.pdf" download hidden>↓ Download Resume (PDF)</a><span id="resumeUnavailable" class="section-note">Resume PDF not included yet — add <code>assets/resume.pdf</code> to enable download.</span></div>
             <div class="contact-links">
-                <a href="https://www.linkedin.com/in/nimrod-third-palomar-714197346/" target="_blank" class="contact-link"><span>LinkedIn</span></a>
-                <a href="https://discord.com/users/1512657930116399116" target="_blank" class="contact-link"><span>Discord</span></a>
+                <a href="https://www.linkedin.com/in/nimrod-third-palomar-714197346/" target="_blank" rel="noopener noreferrer" class="contact-link"><span>LinkedIn</span></a>
+                <a href="https://discord.com/users/1512657930116399116" target="_blank" rel="noopener noreferrer" class="contact-link"><span>Discord</span></a>
                 <a href="https://www.instagram.com/0xyazu/" class="contact-link"><span>Instagram</span></a>
             </div>
         </section>
@@ -207,30 +236,11 @@
     </footer>
 
     <!-- ═══ LIGHTBOX (NEW) ═══ -->
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true" onclick="closeLightbox()">
         <button class="lightbox-close" onclick="closeLightbox()">✕ Close</button>
         <img class="lightbox-img" id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
         <div class="lightbox-caption" id="lightboxCaption"></div>
     </div>
-
-    <script>
-        const cards = document.querySelectorAll('.skill-card');
-
-        cards.forEach(card => {
-            const toggleHeader = card.querySelector('.card-toggle');
-
-            toggleHeader.addEventListener('click', function(e) {
-                e.stopPropagation();
-                card.classList.toggle('active');
-            });
-        });
-    </script>
     <script src="assets/scripts/script.js"></script>
-    <!-- ═══ LIGHTBOX (ZOOM-IN) ═══ -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <button class="lightbox-close" onclick="event.stopPropagation(); closeLightbox();">✕ Close</button>
-    <img class="lightbox-img" id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
-    <div class="lightbox-caption" id="lightboxCaption"></div>
-</div>
 </body>
 </html>
